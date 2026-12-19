@@ -1,14 +1,13 @@
 import { parse } from 'dotenv'
 import express from 'express'
+import { cars } from './schema.js'
+import { db } from './db.js'
 
 const PORT = 3000
 const app = express()
 const router = express.Router()
 app.use(express.json())
 
-let cars = [
-    {id:1,make:"Toyota",model:'Camry',year:2022,price:28000}
-]
 
 app.use((req,res,next) => {
     const timestamp = new Date().toISOString()
@@ -20,11 +19,13 @@ app.get("/",(req,res)=>{
     res.send('Hello from car API')
 })
 
-router.get('/cars',(req,res)=>{
-    res.json(cars)
+router.get('/cars',async(req,res)=>{
+    const allCars = await db.select().from(cars)
+
+    res.json(allCars)
 })
 
-router.post('/cars',(req,res)=>{
+router.post('/cars',async(req,res)=>{
     const {make,model,year,price} = req.body
 
     if(!make || !model || !year || !price){
@@ -33,17 +34,7 @@ router.post('/cars',(req,res)=>{
         })
     }
 
-    const nextId = cars.length + 1
-
-    const newCar = {
-        id: nextId,
-        make,
-        model,
-        year: parseInt(year),
-        price: parseFloat(price)
-    }
-
-    cars.push(newCar)
+    const [newCar] = await db.insert(cars).values({make,model,year,price}).returning()
 
     res.status(201).json(newCar)
 
