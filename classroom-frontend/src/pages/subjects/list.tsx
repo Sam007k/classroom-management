@@ -5,10 +5,11 @@ import { ListView } from '@/components/refine-ui/views/list-view'
 import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { DEPARTMENT_OPTIONS } from '@/constants'
+import { Badge } from '@/components/ui/badge'
 import { Subject } from '@/types'
 import { useTable } from '@refinedev/react-table'
 import { ColumnDef } from '@tanstack/react-table'
-import { Badge, Search } from 'lucide-react'
+import { Search } from 'lucide-react'
 import React, { useMemo, useState } from 'react'
 
 const SubjectsList = () => {
@@ -26,7 +27,7 @@ const SubjectsList = () => {
         columns: useMemo<ColumnDef<Subject>[]>(()=>[
             {
                 id: 'code',
-                accessories: 'code',
+                accessorKey: 'code',
                 size: 100,
                 header: ()=> <p className='column-title ml-2'>Code</p>,
                 cell: ({ getValue }) => <Badge>{getValue<string>()}</Badge>
@@ -43,7 +44,7 @@ const SubjectsList = () => {
                 accessorKey: 'department',
                 size: 150,
                 header: () => <p className='column-title'>Department</p>,
-                cell: ({ getValue }) => <Badge fontVariant='secondary'>{getValue<string>()}</Badge>
+                cell: ({ getValue }) => <Badge variant='secondary'>{getValue<string>()}</Badge>
             },
             {
                 id: 'description',
