@@ -1,5 +1,5 @@
 import express from 'express'
-import subjectsRouter from './routes/subjects.js'
+import subjectsRouter from './routes/index.js'
 import cors from 'cors'
 
 const app = express()
