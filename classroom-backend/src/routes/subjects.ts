@@ -10,8 +10,12 @@ router.get('/',async(req,res)=>{
     try{
         const {search,department,page=1,limit=10} = req.query
 
-        const currentPage = Math.min(1, +page)
-        const limitPerPage = Math.min(1, +limit)
+        const parsedPage = Number(page)
+        const parsedLimit = Number(limit)
+        const currentPage =
+            Number.isInteger(parsedPage) && parsedPage > 0 ? parsedPage : 1
+        const limitPerPage =
+            Number.isInteger(parsedLimit) && parsedLimit > 0 ? parsedLimit : 10
 
         const offset = (currentPage - 1) * limitPerPage
 
@@ -21,7 +25,7 @@ router.get('/',async(req,res)=>{
         if(search){
             filterConditions.push(
                 or(
-                    ilike(subjects.name, `%{search}%`),
+                    ilike(subjects.name, `%${search}%`),
                     ilike(subjects.code, `%${search}%`)
                 )
             )
@@ -41,15 +45,15 @@ router.get('/',async(req,res)=>{
             .leftJoin(departments, eq(subjects.departmentId, departments.id))
             .where(whereClause)
 
-        const totalCount = countResult[0]?.count ?? 0
+        const totalCount = Number(countResult[0]?.count ?? 0)
         
         const subjectsList = await db
             .select({
                  ...getTableColumns(subjects),
                 department: {...getTableColumns(departments)}
              }).from(subjects).leftJoin(departments, eq(subjects.departmentId, departments.id))
-             .where(whereClause).
-             orderBy(desc(subjects.createdAt))
+             .where(whereClause)
+             .orderBy(desc(subjects.createdAt))
              .limit(limitPerPage)
              .offset(offset)
 
