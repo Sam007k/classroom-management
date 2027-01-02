@@ -2,7 +2,7 @@ import { createDataProvider } from "@refinedev/rest";
 import type { CreateDataProviderOptions } from "@refinedev/rest";
 
 import type { CreateResponse, GetOneResponse, ListResponse } from "@/types";
-import { BASE_URL } from "@/constants";
+import { BACKEND_BASE_URL } from "@/constants";
 
 const options: CreateDataProviderOptions = {
   getList: {
@@ -95,6 +95,6 @@ const options: CreateDataProviderOptions = {
   },
 };
 
-const { dataProvider } = createDataProvider(BASE_URL, options);
+const { dataProvider } = createDataProvider(BACKEND_BASE_URL, options);
 
 export { dataProvider };

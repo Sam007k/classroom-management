@@ -2,7 +2,7 @@ import { Trash, UploadCloud } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "./ui/button";
 import { UploadWidgetProps, UploadWidgetValue } from "@/types";
-import { CLOUDINARY_CLOUD_NAME, CLOUDINARY_UPLOAD_PRESET } from "@/providers/constants";
+import { CLOUDINARY_CLOUD_NAME, CLOUDINARY_UPLOAD_PRESET } from "@/constants";
 
 function UploadWidget({
   value = null,
